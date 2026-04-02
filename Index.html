@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Client Onboarding — Mojo Digital Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --purple:#7c3aed;--purple-light:#a78bfa;--purple-dark:#5b21b6;
+  --purple-bg:#f5f3ff;--purple-border:#ddd6fe;
+  --ink:#0f0a1e;--white:#ffffff;--gray:#6b7280;--light:#f9fafb;
+  --border:#e5e7eb;--success:#059669;
+}
+html{scroll-behavior:smooth}
+body{background:var(--light);font-family:'DM Sans',sans-serif;font-weight:300;color:var(--ink);min-height:100vh}
+
+/* HEADER */
+.header{background:var(–ink);padding:0;position:relative;overflow:hidden}
+.header::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(124,58,237,0.3) 0%,transparent 60%)}
+.header-inner{position:relative;z-index:1;padding:48px 40px 40px;max-width:800px;margin:0 auto}
+.header-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.4);padding:6px 14px;font-size:11px;letter-spacing:3px;color:var(–purple-light);text-transform:uppercase;margin-bottom:20px}
+.header-badge::before{content:’’;width:6px;height:6px;background:var(–purple-light);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.header h1{font-family:‘Bebas Neue’,sans-serif;font-size:clamp(36px,6vw,64px);letter-spacing:3px;color:#fff;line-height:.95;margin-bottom:12px}
+.header h1 span{color:var(–purple-light)}
+.header p{font-size:15px;color:rgba(255,255,255,.6);line-height:1.8;max-width:520px}
+.step-indicator{display:flex;align-items:center;gap:0;margin-top:32px}
+.step{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.step.active{color:var(–purple-light)}
+.step-dot{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.step.active .step-dot{background:var(–purple);border-color:var(–purple);color:#fff}
+.step.done .step-dot{background:var(–success);border-color:var(–success);color:#fff}
+.step-line{width:40px;height:1px;background:rgba(255,255,255,.15);margin:0 8px}
+
+/* MAIN */
+.main{max-width:800px;margin:0 auto;padding:40px 24px 80px}
+
+/* SECTION CARD */
+.section-card{background:var(–white);border:1px solid var(–border);margin-bottom:24px;overflow:hidden;transition:box-shadow .2s}
+.section-card:hover{box-shadow:0 4px 24px rgba(124,58,237,.08)}
+.section-header{background:var(–ink);padding:20px 32px;display:flex;align-items:center;gap:16px}
+.section-num{font-family:‘Bebas Neue’,sans-serif;font-size:32px;color:var(–purple-light);line-height:1;min-width:32px}
+.section-header h2{font-family:‘Bebas Neue’,sans-serif;font-size:22px;letter-spacing:2px;color:#fff}
+.section-header p{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;letter-spacing:1px}
+.section-body{padding:32px}
+
+/* FORM FIELDS */
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field-grid.full{grid-template-columns:1fr}
+.field-grid.three{grid-template-columns:1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(–gray);font-weight:500}
+.field label .req{color:var(–purple);margin-left:2px}
+.field input,.field select,.field textarea{
+background:var(–light);border:1.5px solid var(–border);
+color:var(–ink);padding:12px 16px;
+font-family:‘DM Sans’,sans-serif;font-size:14px;
+outline:none;transition:border-color .2s,background .2s;
+width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+border-color:var(–purple);background:#fff;
+}
+.field textarea{resize:vertical;min-height:100px;line-height:1.7}
+.field-hint{font-size:11px;color:var(–gray);line-height:1.5;margin-top:-4px}
+
+/* COLOR PICKER */
+.color-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.color-swatch{width:44px;height:44px;border:2px solid var(–border);cursor:pointer;transition:transform .2s,border-color .2s;position:relative}
+.color-swatch.selected{border-color:var(–purple);transform:scale(1.1)}
+.color-swatch input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.color-custom{display:flex;align-items:center;gap:8px;flex:1;min-width:160px}
+.color-custom input[type=text]{flex:1}
+
+/* CHECKBOX GROUP */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.check-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1.5px solid var(–border);cursor:pointer;transition:all .2s;background:var(–light)}
+.check-item:hover{border-color:var(–purple-border);background:var(–purple-bg)}
+.check-item.checked{border-color:var(–purple);background:var(–purple-bg)}
+.check-item input{accent-color:var(–purple);width:16px;height:16px;cursor:pointer}
+.check-item span{font-size:13px;color:var(–ink)}
+
+/* RADIO GROUP */
+.radio-group{display:flex;flex-wrap:wrap;gap:10px}
+.radio-item{display:flex;align-items:center;gap:8px;padding:10px 20px;border:1.5px solid var(–border);cursor:pointer;transition:all .2s;background:var(–light)}
+.radio-item:hover{border-color:var(–purple-border)}
+.radio-item.selected{border-color:var(–purple);background:var(–purple-bg)}
+.radio-item input{accent-color:var(–purple);cursor:pointer}
+.radio-item span{font-size:13px}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(–border);margin:24px 0}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(–border);padding:32px;text-align:center;cursor:pointer;transition:all .2s;background:var(–light);position:relative}
+.upload-zone:hover{border-color:var(–purple);background:var(–purple-bg)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-icon{font-size:32px;margin-bottom:8px}
+.upload-zone p{font-size:13px;color:var(–gray);line-height:1.6}
+.upload-zone strong{color:var(–purple)}
+
+/* SUBMIT */
+.submit-section{background:var(–ink);padding:40px;text-align:center;position:relative;overflow:hidden}
+.submit-section::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(124,58,237,0.25) 0%,transparent 60%)}
+.submit-section p{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:24px;position:relative;z-index:1}
+.submit-btn{
+background:var(–purple);color:#fff;border:none;
+padding:18px 56px;font-family:‘Bebas Neue’,sans-serif;
+font-size:20px;letter-spacing:4px;cursor:pointer;
+transition:all .3s;position:relative;z-index:1;display:inline-block;
+}
+.submit-btn:hover{background:var(–purple-dark);transform:translateY(-2px)}
+.submit-note{font-size:11px;color:rgba(255,255,255,.3);margin-top:16px;position:relative;z-index:1}
+
+/* SUCCESS */
+.success-msg{display:none;background:var(–success);color:#fff;padding:20px 32px;text-align:center;font-weight:500;font-size:15px}
+
+/* PROGRESS BAR */
+.progress-bar{height:3px;background:var(–purple-border);position:sticky;top:0;z-index:100}
+.progress-fill{height:100%;background:var(–purple);width:0%;transition:width .3s ease}
+
+@media(max-width:640px){
+.field-grid{grid-template-columns:1fr}
+.field-grid.three{grid-template-columns:1fr 1fr}
+.header-inner{padding:36px 24px 32px}
+.section-body{padding:24px}
+.step-line{width:20px}
+}
+</style>
+
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">Mojo Digital Agency</div>
+    <h1>Welcome.<br><span>Let's Build</span> Your Site.</h1>
+    <p>This form gives us everything we need to build your website and set up your digital system. Takes about 10 minutes — the more detail you give us, the better your site turns out.</p>
+    <div class="step-indicator">
+      <div class="step active" id="s1"><div class="step-dot">1</div>Business Info</div>
+      <div class="step-line"></div>
+      <div class="step" id="s2"><div class="step-dot">2</div>Booking Setup</div>
+      <div class="step-line"></div>
+      <div class="step" id="s3"><div class="step-dot">3</div>Done</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- SECTION 1: BUSINESS BASICS -->
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <h2>Business Basics</h2>
+        <p>The foundation of your site</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field-grid">
+        <div class="field">
+          <label>Business Name <span class="req">*</span></label>
+          <input type="text" placeholder="e.g. King's Barbershop" id="biz-name" oninput="updateProgress()"/>
+        </div>
+        <div class="field">
+          <label>Business Type / Niche <span class="req">*</span></label>
+          <select id="biz-type" onchange="updateProgress()">
+            <option value="">Select your business type</option>
+            <option>Barbershop</option>
+            <option>Hair Salon</option>
+            <option>Nail Bar</option>
+            <option>Tattoo Studio</option>
+            <option>Med Spa</option>
+            <option>Auto Detailing</option>
+            <option>Pet Grooming</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-grid full" style="margin-top:20px">
+        <div class="field">
+          <label>Business Tagline / One-Liner</label>
+          <input type="text" placeholder="e.g. Santa Cruz's Premier Barbershop — Walk In, Leave Fresh."/>
+          <p class="field-hint">This shows up as the headline on your site. Keep it short and punchy.</p>
+        </div>
+      </div>
+      <div class="field-grid" style="margin-top:20px">
+        <div class="field">
+          <label>Owner / Contact Name <span class="req">*</span></label>
+          <input type="text" placeholder="Your full name"/>
+        </div>
+        <div class="field">
+          <label>Your Role</label>
+          <input type="text" placeholder="e.g. Owner, Manager"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: CONTACT & LOCATION -->
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <h2>Contact & Location</h2>
+        <p>How clients reach you and find you</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field-grid">
+        <div class="field">
+          <label>Business Phone <span class="req">*</span></label>
+          <input type="tel" placeholder="(831) 555-0000"/>
+        </div>
+        <div class="field">
+          <label>Business Email <span class="req">*</span></label>
+          <input type="email" placeholder="hello@yourbusiness.com"/>
+        </div>
+      </div>
+      <div class="field-grid full" style="margin-top:20px">
+        <div class="field">
+          <label>Street Address <span class="req">*</span></label>
+          <input type="text" placeholder="123 Main Street"/>
+        </div>
+      </div>
+      <div class="field-grid three" style="margin-top:20px">
+        <div class="field">
+          <label>City <span class="req">*</span></label>
+          <input type="text" placeholder="Santa Cruz"/>
+        </div>
+        <div class="field">
+          <label>State <span class="req">*</span></label>
+          <input type="text" placeholder="CA"/>
+        </div>
+        <div class="field">
+          <label>ZIP Code <span class="req">*</span></label>
+          <input type="text" placeholder="95060"/>
+        </div>
+      </div>
+      <hr class="divider"/>
+      <div class="field-grid" style="margin-top:4px">
+        <div class="field">
+          <label>Website (if you have one)</label>
+          <input type="url" placeholder="https://yourbusiness.com"/>
+          <p class="field-hint">Leave blank if you don't have one yet — that's what we're building.</p>
+        </div>
+        <div class="field">
+          <label>Google Business Profile URL</label>
+          <input type="url" placeholder="Paste your Google Maps link"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: HOURS -->
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <h2>Business Hours</h2>
+        <p>When clients can book and visit</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;color:var(--gray);margin-bottom:20px">Fill in your open hours. Leave blank for days you're closed.</p>
+      <div id="hours-grid" style="display:flex;flex-direction:column;gap:12px">
+        <!-- JS will render these -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: BRANDING -->
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <h2>Branding & Colors</h2>
+        <p>The look and feel of your site</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field" style="margin-bottom:24px">
+        <label>What's the vibe of your brand? <span class="req">*</span></label>
+        <div class="radio-group" id="vibe-group">
+          <label class="radio-item"><input type="radio" name="vibe" value="Clean & Modern"/><span>Clean & Modern</span></label>
+          <label class="radio-item"><input type="radio" name="vibe" value="Dark & Edgy"/><span>Dark & Edgy</span></label>
+          <label class="radio-item"><input type="radio" name="vibe" value="Classic & Traditional"/><span>Classic & Traditional</span></label>
+          <label class="radio-item"><input type="radio" name="vibe" value="Luxury & Premium"/><span>Luxury & Premium</span></label>
+          <label class="radio-item"><input type="radio" name="vibe" value="Fun & Bold"/><span>Fun & Bold</span></label>
+          <label class="radio-item"><input type="radio" name="vibe" value="Minimal & Clean"/><span>Minimal & Clean</span></label>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:24px">
+        <label>Primary Brand Color</label>
+        <div class="color-row">
+          <div class="color-swatch" style="background:#1a1a1a" onclick="selectColor(this,'#1a1a1a')"></div>
+          <div class="color-swatch" style="background:#c8a84b" onclick="selectColor(this,'#c8a84b')"></div>
+          <div class="color-swatch" style="background:#b82c2c" onclick="selectColor(this,'#b82c2c')"></div>
+          <div class="color-swatch" style="background:#1e6b4a" onclick="selectColor(this,'#1e6b4a')"></div>
+          <div class="color-swatch" style="background:#2c5282" onclick="selectColor(this,'#2c5282')"></div>
+          <div class="color-swatch" style="background:#7c3aed" onclick="selectColor(this,'#7c3aed')"></div>
+          <div class="color-custom">
+            <input type="color" id="color-picker" value="#7c3aed" style="width:44px;height:44px;border:1.5px solid var(--border);cursor:pointer;padding:2px"/>
+            <div class="field" style="flex:1;gap:4px">
+              <input type="text" id="color-hex" placeholder="#000000" style="font-size:13px" oninput="document.getElementById('color-picker').value=this.value"/>
+              <p class="field-hint">Or enter a hex code</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:24px">
+        <label>Secondary / Accent Color</label>
+        <div class="color-row">
+          <div class="color-swatch" style="background:#ffffff;border:1.5px solid #ddd" onclick="selectColor2(this,'#ffffff')"></div>
+          <div class="color-swatch" style="background:#f0ead8" onclick="selectColor2(this,'#f0ead8')"></div>
+          <div class="color-swatch" style="background:#e2e8f0" onclick="selectColor2(this,'#e2e8f0')"></div>
+          <div class="color-swatch" style="background:#fef3c7" onclick="selectColor2(this,'#fef3c7')"></div>
+          <div class="color-custom">
+            <input type="color" id="color-picker2" value="#f0ead8" style="width:44px;height:44px;border:1.5px solid var(--border);cursor:pointer;padding:2px"/>
+            <div class="field" style="flex:1;gap:4px">
+              <input type="text" id="color-hex2" placeholder="#ffffff" style="font-size:13px" oninput="document.getElementById('color-picker2').value=this.value"/>
+              <p class="field-hint">Background or highlight color</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="divider"/>
+      <div class="field-grid">
+        <div class="field">
+          <label>Do you have a logo?</label>
+          <select id="has-logo">
+            <option>Yes — I'll upload it below</option>
+            <option>No — please create a text logo</option>
+            <option>No — I'll provide one later</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Logo File Upload</label>
+          <div class="upload-zone">
+            <input type="file" accept="image/*,.svg,.pdf,.ai,.eps" onchange="handleLogoUpload(event)"/>
+            <div class="upload-icon">🖼️</div>
+            <p><strong>Tap to upload</strong> your logo<br>PNG, SVG, JPG — high res preferred</p>
+          </div>
+          <div id="logo-name" style="font-size:12px;color:var(--success);margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: SOCIAL MEDIA -->
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <h2>Social Media</h2>
+        <p>We'll link these on your site</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field-grid">
+        <div class="field">
+          <label>Instagram</label>
+          <input type="url" placeholder="https://instagram.com/yourbusiness"/>
+        </div>
+        <div class="field">
+          <label>Facebook</label>
+          <input type="url" placeholder="https://facebook.com/yourbusiness"/>
+        </div>
+        <div class="field">
+          <label>TikTok</label>
+          <input type="url" placeholder="https://tiktok.com/@yourbusiness"/>
+        </div>
+        <div class="field">
+          <label>Google Business</label>
+          <input type="url" placeholder="https://g.page/yourbusiness"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: ABOUT -->
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div>
+        <h2>About Your Business</h2>
+        <p>Your story — in your words</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field field-grid full">
+        <label>Tell us about your business <span class="req">*</span></label>
+        <textarea placeholder="How long have you been open? What makes you different from other businesses in your area? What do your clients love most about coming to you? Any awards, recognitions, or things you're proud of?&#10;&#10;Write like you're talking to a new customer — be real, not corporate." style="min-height:140px"></textarea>
+        <p class="field-hint">This becomes your About section. The more personality, the better. 3–5 sentences minimum.</p>
+      </div>
+      <div class="field-grid" style="margin-top:20px">
+        <div class="field">
+          <label>Year Established</label>
+          <input type="number" placeholder="e.g. 2019" min="1900" max="2030"/>
+        </div>
+        <div class="field">
+          <label>Number of Staff / Team Members</label>
+          <input type="number" placeholder="e.g. 4" min="1"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: PHOTOS -->
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div>
+        <h2>Photos</h2>
+        <p>Real photos make a massive difference</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field" style="margin-bottom:20px">
+        <label>Upload Your Best Photos</label>
+        <div class="upload-zone" style="min-height:120px">
+          <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event)"/>
+          <div class="upload-icon">📸</div>
+          <p><strong>Tap to upload</strong> multiple photos<br>Shop interior, exterior, team, work examples — anything that shows your business</p>
+        </div>
+        <div id="photo-list" style="margin-top:10px;font-size:12px;color:var(--success)"></div>
+      </div>
+      <div class="field">
+        <label>Google Drive / Dropbox Link (if photos are too large)</label>
+        <input type="url" placeholder="https://drive.google.com/..."/>
+        <p class="field-hint">If you have lots of photos, drop them in a shared folder and paste the link here.</p>
+      </div>
+      <hr class="divider"/>
+      <p style="font-size:13px;color:var(--gray);line-height:1.7">No photos yet? No problem — we'll use high-quality stock photos as placeholders until you send us yours. Just let us know in the notes below.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 8: ADDITIONAL NOTES -->
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div>
+        <h2>Anything Else?</h2>
+        <p>Notes, requests, or special instructions</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <label>Additional Notes for Your Build Team</label>
+        <textarea placeholder="Anything specific you want on your site? Competitor sites you like the look of? Things you definitely DON'T want? Anything we should know about your business or clients?"></textarea>
+      </div>
+      <div class="field" style="margin-top:20px">
+        <label>Preferred Launch Timeline</label>
+        <select>
+          <option>ASAP — as fast as possible</option>
+          <option>Within 1 week</option>
+          <option>Within 2 weeks</option>
+          <option>Within 1 month</option>
+          <option>No rush — whenever it's ready</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+
+  <div class="submit-section">
+    <p>Once you submit, our team will review your info and reach out within 24 hours to confirm next steps.<br>You'll then receive a second form specific to your booking system setup.</p>
+    <button class="submit-btn" onclick="submitForm()">Submit Form 1 →</button>
+    <p class="submit-note">Form 2 — Booking System Setup — will be sent to your email after submission</p>
+  </div>
+
+  <div class="success-msg" id="success-msg">
+    ✅ Form submitted! Check your email for Form 2 — Booking System Setup. We'll be in touch within 24 hours.
+  </div>
+
+</div>
+
+<script>
+// HOURS
+const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const hoursGrid = document.getElementById('hours-grid');
+days.forEach(day => {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:grid;grid-template-columns:120px 1fr 20px 1fr 100px;gap:12px;align-items:center';
+  row.innerHTML = `
+    <span style="font-size:13px;font-weight:500;color:#374151">${day}</span>
+    <input type="time" value="${['Saturday','Sunday'].includes(day)?'':'09:00'}" style="background:#f9fafb;border:1.5px solid #e5e7eb;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;color:#0f0a1e"/>
+    <span style="text-align:center;color:#9ca3af;font-size:13px">–</span>
+    <input type="time" value="${['Saturday','Sunday'].includes(day)?'':'18:00'}" style="background:#f9fafb;border:1.5px solid #e5e7eb;padding:10px 12px;font-family:inherit;font-size:13px;outline:none;color:#0f0a1e"/>
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#6b7280;cursor:pointer">
+      <input type="checkbox" ${['Saturday','Sunday'].includes(day)?'checked':''} style="accent-color:#7c3aed;width:14px;height:14px"/> Closed
+    </label>
+  `;
+  hoursGrid.appendChild(row);
+});
+
+// RADIO ITEMS
+document.querySelectorAll('.radio-item input').forEach(inp => {
+  inp.addEventListener('change', () => {
+    document.querySelectorAll('.radio-item').forEach(r => r.classList.remove('selected'));
+    inp.closest('.radio-item').classList.add('selected');
+  });
+});
+
+// COLOR SWATCHES
+function selectColor(el, hex) {
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('color-hex').value = hex;
+  document.getElementById('color-picker').value = hex;
+}
+function selectColor2(el, hex) {
+  document.getElementById('color-hex2').value = hex;
+  document.getElementById('color-picker2').value = hex;
+}
+document.getElementById('color-picker').addEventListener('input', e => {
+  document.getElementById('color-hex').value = e.target.value;
+});
+document.getElementById('color-picker2').addEventListener('input', e => {
+  document.getElementById('color-hex2').value = e.target.value;
+});
+
+// FILE UPLOADS
+function handleLogoUpload(e) {
+  const file = e.target.files[0];
+  if(file) document.getElementById('logo-name').textContent = '✓ ' + file.name;
+}
+function handlePhotoUpload(e) {
+  const files = Array.from(e.target.files);
+  document.getElementById('photo-list').textContent = files.map(f => '✓ ' + f.name).join('  ·  ');
+}
+
+// PROGRESS
+function updateProgress() {
+  const required = ['biz-name','biz-type'];
+  const filled = required.filter(id => document.getElementById(id)?.value).length;
+  const pct = Math.min(100, (filled / required.length) * 100);
+  document.getElementById('progress').style.width = pct + '%';
+}
+
+// SUBMIT
+// ─────────────────────────────────────────────────────────────
+// FORM SUBMISSION ENDPOINT
+// Currently using Formspree — emails submissions to chefboyworldwide@gmail.com
+//
+// TO SWITCH TO GHL WEBHOOK (do this after first client):
+//   1. In GHL go to Settings → Integrations → Webhooks → Create Webhook
+//   2. Copy the webhook URL
+//   3. Replace the ENDPOINT below with your GHL webhook URL
+//   4. Done — submissions will create contacts in GHL automatically
+// ─────────────────────────────────────────────────────────────
+const ENDPOINT = 'https://formspree.io/f/xzdkakkp'; // Formspree → chefboyworldwide@gmail.com
+
+async function submitForm() {
+  const name = document.getElementById('biz-name').value;
+  const type = document.getElementById('biz-type').value;
+  if(!name || !type) {
+    alert('Please fill in your Business Name and Business Type before submitting.');
+    return;
+  }
+
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  // Collect all form data
+  const formData = new FormData();
+  formData.append('_subject', 'New Onboarding Form — ' + name);
+  formData.append('Business Name', name);
+  formData.append('Business Type', type);
+  formData.append('Tagline', document.querySelector('input[placeholder*="Tagline"], input[placeholder*="One-Liner"]')?.value || '');
+
+  // Collect all labeled inputs/selects/textareas
+  document.querySelectorAll('.field').forEach(field => {
+    const label = field.querySelector('label');
+    const input = field.querySelector('input:not([type=file]):not([type=color]):not([type=radio]):not([type=checkbox]), select, textarea');
+    if(label && input && input.value) {
+      const key = label.textContent.replace('*','').trim();
+      formData.append(key, input.value);
+    }
+  });
+
+  // Collect radio selections
+  document.querySelectorAll('input[type=radio]:checked').forEach(r => {
+    formData.append('Brand Vibe', r.value);
+  });
+
+  // Colors
+  const c1 = document.getElementById('color-hex')?.value;
+  const c2 = document.getElementById('color-hex2')?.value;
+  if(c1) formData.append('Primary Color', c1);
+  if(c2) formData.append('Secondary Color', c2);
+
+  try {
+    const res = await fetch(ENDPOINT, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+    if(res.ok) {
+      document.querySelector('.submit-section').style.display = 'none';
+      document.getElementById('success-msg').style.display = 'block';
+      document.getElementById('success-msg').scrollIntoView({behavior:'smooth'});
+      document.getElementById('s1').className = 'step done';
+      document.getElementById('s1').querySelector('.step-dot').textContent = '✓';
+      document.getElementById('s2').className = 'step active';
+      document.getElementById('progress').style.width = '50%';
+    } else {
+      btn.textContent = 'Submit Form 1 →';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again or contact us at (831) 566-4767.');
+    }
+  } catch(err) {
+    btn.textContent = 'Submit Form 1 →';
+    btn.disabled = false;
+    alert('Connection error. Please check your internet and try again.');
+  }
+}
+</script>
+
+</body>
+</html>
